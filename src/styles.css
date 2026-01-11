@@ -3,5 +3,55 @@
 @tailwind components;
 @tailwind utilities;
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+.gradient-color {
+  background: linear-gradient(45deg, #b772ff, #ec88bc);
+}
+
+.divider {
+  border-top-width: 1px !important;
+  border-color: #900090;
+}
+
+.custom-link-field {
+  .mat-mdc-text-field-wrapper {
+    height: 40px;
+    line-height: 40px;
+    background-color: rgb(255 255 255 / 1) !important;
+
+    .mat-mdc-form-field-flex {
+      height: 40px;
+    }
+
+    .mat-mdc-form-field-infix {
+      height: auto;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      box-sizing: border-box;
+    }
+  }
+
+  .mat-mdc-floating-label {
+    transform: translateY(-50%);
+    top: 50%;
+    line-height: 40px;
+    font-size: 12px !important;
+  }
+}
+input:focus{
+  border-color: #b772ff !important;
+}
+.custom-spinner circle {
+  stroke: #b772ff; 
+}

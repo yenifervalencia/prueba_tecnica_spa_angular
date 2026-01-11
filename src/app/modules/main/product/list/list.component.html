@@ -1,3 +1,41 @@
-<div class="bg-red-500 text-white p-4 text-xl">
-  TAILWIND FUNCIONA
+<div class="flex flex-col w-full">
+  <div class='w-full p-4 flex justify-center font-bold text-4xl sm:text-6xl'>
+    Lista de publicaciones
+  </div>
+
+  <div class="mx-3 border-t divider"></div>
+  <div class="px-4 md:px-12 my-1 flex justify-end w-full">
+    <app-input [control]="valueInput" [description]="'Buscar...' " [type]="'text'"></app-input>
+  </div>
+  <div [class]="loading?'hidden':'flex w-full'" >
+    <div class='overflow-auto relative w-full h-[70vh] md:h-[65vh] px-4 md:px-11 py-4' #tableContainer>
+      <div *ngIf="list?.data?.length>0 ; else noData"
+        class='grid grid-cols-1 flex justify-center sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5'>
+        <div *ngFor="let item of list?.data">
+          <app-card [description]="item.description" [title]="item.title" [img]="item.thumbnail"
+            [price]="'$'+item.price"></app-card>
+        </div>
+      </div>
+      <ng-template #noData>
+        <div class="flex justify-center">
+          <div class="flex flex-col max-w-80 w-full p-8 pb-4 article bg-white rounded-lg shadow">
+            <div class="text-l font-semibold leading-tight flex justify-center">No hay Productos</div>
+          </div>
+        </div>
+
+      </ng-template>
+
+
+    </div>
+  </div>
+  <div *ngIf="loading" class="w-full flex justify-center">
+    <div>
+      <mat-spinner diameter="70" class="custom-spinner"></mat-spinner>
+      <div class="font-bold">
+        Cargando...
+      </div>
+    </div>
+
+  </div>
+
 </div>

@@ -18,14 +18,14 @@ export class ProductService extends ProductGateway {
      * @returns Observable of professional entity
      */
     read(params?: HttpParams): Observable<Product[]> {
-        return this._http.get<Product[]>(`products`, {
+        return this._http.get<Product[]>(`${this.url}products/search`, {
             params,
         });
     }
 
    
     readById(id: string): Observable<Product> {
-        return this._http.get<Product>(`products?id_=${id}`);
+        return this._http.get<Product>(`${this.url}products?id_=${id}`);
     }
 
     
