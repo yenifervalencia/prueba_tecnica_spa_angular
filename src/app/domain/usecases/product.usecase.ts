@@ -16,7 +16,7 @@ export class ProductUsecase {
      * @description Get product list
      * @returns Observable of product entity
      */
-    getAllProfessional(
+    getAllProduct(
         params?: HttpParams,
     ): Observable<Product[]> {
         return this._productGateway.read(params);

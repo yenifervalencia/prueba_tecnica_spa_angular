@@ -4,9 +4,10 @@
         <div
             class="relative flex flex-col flex-0 justify-center w-full h-12 overflow-hidden z-49 shadow dark:shadow-none print:hidden">
             <!-- Top bar -->
-            <div class="relative flex flex-auto w-full px-4 md:px-8 bg-[#05023b]">
+            <div class="relative flex flex-auto w-full px-4 md:px-8 gradient-color">
                 <div class="flex items-center w-full  h-12 sm:h-15 md:h-15">
                     <ng-container>
+                        <div class="text-white font-bold text-xl">Mi proyecto</div>
                         <!-- Logo -->
                         <div class="flex items-center mx-2 lg:mr-8" [routerLink]="'/main/product/list'">
 
@@ -20,14 +21,22 @@
         </div>
 
         <!-- Content -->
-        <div class="flex flex-col flex-1 w-full">
+        <div class="flex flex-col flex-1 w-full overflow-hidden">
+            <svg class="-z-10 absolute inset-0" viewBox="0 0 960 540" width="100%" height="100%"
+                preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+                <g class="opacity-40 text-[#f9c5ff] " fill="none" stroke="currentColor" stroke-width="100">
+                    <circle r="234" cx="196" cy="23"></circle>
+                    <circle r="234" cx="790" cy="491"></circle>
+                </g>
+            </svg>
+
             <router-outlet *ngIf="true"></router-outlet>
         </div>
 
         <!-- Footer -->
         <div
-            class="flex-0 items-center justify-end text-end w-full h-8 px-4 md:px-6 z-49 border-t bg-primary bottom-0 hidden xl:flex lg:flex md:flex">
-            <span class="font-medium text-secondary w-full"> &copy; Yenifer Valencia Estrada</span>
+            class="flex-0 items-center justify-end text-end w-full h-8 px-4 md:px-6 z-49 border-t gradient-color bottom-0 ">
+            <span class="font-medium text-secondary w-full text-white"> &copy; Yenifer Valencia Estrada</span>
         </div>
 
     </div>
